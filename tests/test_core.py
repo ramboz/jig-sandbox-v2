@@ -1,6 +1,22 @@
 import unittest
 
-from textkit import slugify, truncate, word_count, wrap
+from textkit import camel_to_snake, slugify, truncate, word_count, wrap
+
+
+class CamelToSnake(unittest.TestCase):
+    def test_cases(self):
+        cases = {
+            "camelCase": "camel_case",
+            "PascalCase": "pascal_case",
+            "HTTPServerError": "http_server_error",
+            "getHTTPResponse": "get_http_response",
+            "userID": "user_id",
+            "simple": "simple",
+            "already_snake": "already_snake",
+            "": "",
+        }
+        for given, expected in cases.items():
+            self.assertEqual(camel_to_snake(given), expected, given)
 
 
 class Slugify(unittest.TestCase):
