@@ -12,6 +12,15 @@ class Truncate(unittest.TestCase):
     def test_short_text_unchanged(self):
         self.assertEqual(truncate("abc", 5), "abc")
 
+    def test_exact_fit_unchanged(self):
+        self.assertEqual(truncate("abcde", 5), "abcde")
+
+    def test_cut_text_includes_suffix_within_limit(self):
+        self.assertEqual(truncate("abcdefghij", 5), "ab...")
+
+    def test_limit_smaller_than_suffix(self):
+        self.assertEqual(truncate("abcdefghij", 2), "..")
+
 
 class WordCount(unittest.TestCase):
     def test_simple(self):
