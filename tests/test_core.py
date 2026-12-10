@@ -22,6 +22,10 @@ class Wrap(unittest.TestCase):
     def test_wraps(self):
         self.assertEqual(wrap("aa bb cc", 5), ["aa bb", "cc"])
 
+    def test_overlong_word_has_no_empty_line(self):
+        self.assertEqual(wrap("superlongword x", 5), ["superlongword", "x"])
+        self.assertEqual(wrap("abcdefghij", 5), ["abcdefghij"])
+
 
 if __name__ == "__main__":
     unittest.main()
